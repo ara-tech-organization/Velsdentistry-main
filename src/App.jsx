@@ -23,6 +23,13 @@ function setHead(route) {
     }
     tag.content = value
   }
+  let canonical = document.head.querySelector('link[rel="canonical"]')
+  if (!canonical) {
+    canonical = document.createElement('link')
+    canonical.rel = 'canonical'
+    document.head.append(canonical)
+  }
+  canonical.href = route.meta.url
   document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove())
   for (const data of route.schema ?? []) {
     const s = document.createElement('script')

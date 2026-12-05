@@ -214,11 +214,10 @@
 .award:hover svg { transform: translateY(-4px); background: var(--gold); color: var(--black); }
 .award p { margin: 0; max-width: 300px; text-wrap: balance; }
 
-.van { display: grid; justify-items: center; gap: 1.5rem; padding: 3rem 1rem; background: var(--black); color: var(--gold); border-radius: 28px; box-shadow: var(--shadow-lg); overflow: hidden; }
-.van > svg { animation: drive 4s ease-in-out infinite; }
-.van span { display: flex; gap: 2rem; color: #fff; }
+.van { background: var(--black); border-radius: 28px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.van img { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; object-fit: cover; transition: transform .6s ease; }
+.van:hover img { transform: scale(1.04); }
 .section-gold h2 { color: var(--black); }
-@keyframes drive { 50% { transform: translateX(16px); } }
 
 .steps { list-style: none; padding: 0; margin: 0; }
 .steps li { text-align: center; padding: 1.8rem 1.2rem; border-radius: 20px; background: var(--cream); border: 1px solid var(--line); }

@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import { stripBase, withBase } from './base.js'
 
-const read = () => window.location.pathname + window.location.hash
+const read = () => stripBase(window.location.pathname) + window.location.hash
 
 export function navigate(to) {
-  window.history.pushState({}, '', to)
+  window.history.pushState({}, '', withBase(to))
   window.dispatchEvent(new Event('app:navigate'))
 }
 

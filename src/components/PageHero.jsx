@@ -1,4 +1,5 @@
 import { Link } from '../router.jsx'
+import { withBase } from '../lib/base.js'
 
 export default function PageHero({ title, crumbs, children, image, alt }) {
   return (
@@ -13,7 +14,7 @@ export default function PageHero({ title, crumbs, children, image, alt }) {
           <h1>{title}</h1>
           {children}
         </div>
-        {image && <img className="rise rise-late" src={image} alt={alt} />}
+        {image && <img className="rise rise-late" src={withBase(image)} alt={alt} />}
       </div>
     </section>
   )

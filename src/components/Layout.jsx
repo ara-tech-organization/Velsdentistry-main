@@ -3,6 +3,7 @@ import { CalendarCheck, ChevronDown, Menu, MessageCircle, Phone, X } from 'lucid
 import { Link } from '../router.jsx'
 import Footer from './Footer.jsx'
 import { content, PHONE, TEL, WA } from '../lib/site.js'
+import { withBase } from '../lib/base.js'
 
 const TICKER = [
   'Service Excellence awards in Kids & Family Dental Care 2024, By Prestigious Times of India group.',
@@ -50,7 +51,7 @@ function Header({ path }) {
   return (
     <header className={`header ${solid ? 'is-solid' : ''}`}>
       <div className="wrap header-inner">
-        <Link to="/" onClick={close} className="logo"><img src="/img/logo.png" alt="Dr Vel's Dentistry, kids and family dentistry" /></Link>
+        <Link to="/" onClick={close} className="logo"><img src={withBase('/img/logo.png')} alt="Dr Vel's Dentistry, kids and family dentistry" /></Link>
         <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
           <ul>
             <li>{item('/', 'Home')}</li>

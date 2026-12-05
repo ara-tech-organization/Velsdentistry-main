@@ -3,9 +3,12 @@ import { ArrowRight, Award, BadgeCheck, BrainCircuit, Building2, CalendarCheck, 
 import { Link } from '../router.jsx'
 import { ADDRESS, content, EMAIL, MAP_EMBED, PHONE, TEL, WA, WHATSAPP } from '../lib/site.js'
 import { AppointmentForm, CallbackForm, Faq, Reveal, SectionHead } from '../components/ui.jsx'
-import { AwardStrip, GoogleReviews, Showcase, TreatmentGrid, Videos, WhoWeAre } from '../components/shared.jsx'
+import { AwardStrip, GoogleReviews, Showcase, TreatmentGrid, WhoWeAre } from '../components/shared.jsx'
+import { withBase } from '../lib/base.js'
 
-const SLIDES = [1, 2, 3, 4].map((n) => `/img/hero-${n}.webp`)
+const SLIDES = [1, 2, 3, 4].map((n) => withBase(`/img/hero-${n}.webp`))
+// Temporary illustration: put the clinic's van photo in public/img and change this path
+const VAN_IMAGE = '/img/mobile-van.svg'
 const STATS = [[Award, '20+', 'Years of Experience'], [ThumbsUp, '1L+', 'Successful Procedures'], [Smile, '15K+', 'Happy Families']]
 
 function Hero() {
@@ -79,7 +82,7 @@ function RealSmiles() {
           {FILTERS.map((f) => <button type="button" key={f} className={f === active ? 'on' : ''} aria-pressed={f === active} onClick={() => setActive(f)}>{f}</button>)}
         </div>
         {shown.length
-          ? <div className="grid grid-3">{shown.map((s) => <img key={s.src} src={s.src} alt="Smile makeover before and after – clear aligners, Dr Vel's Dentistry" />)}</div>
+          ? <div className="grid grid-3">{shown.map((s) => <img key={s.src} src={withBase(s.src)} alt="Smile makeover before and after – clear aligners, Dr Vel's Dentistry" />)}</div>
           : <Reveal className="soon">{active} before and after photos coming soon.</Reveal>}
         <div className="actions actions-center"><Link className="btn btn-dark" to="/gallery/">Real Smiles gallery<ArrowRight size={18} /></Link></div>
       </div>
@@ -101,7 +104,7 @@ export default function Home() {
               <li><Check size={17} />20+ Years Experience</li>
               <li><Check size={17} />1 Lakh+ Procedures</li>
               <li><Check size={17} />15,000+ Happy Families</li>
-              <li><Star size={17} />Rated "Excellent" on Google (121 reviews)</li>
+              <li><Star size={17} />Rated "Excellent" on Google (150+ reviews)</li>
             </ul>
             <p>Dr Vel's Dentistry is the best dental clinic in Perumbakkam, Chennai for complete family dental care. From routine check-ups and children's dentistry to root canals, implants and smile makeovers, we provide gentle, personalised treatment for every age. With modern technology, a skilled specialist team and clear, transparent pricing, we make every visit comfortable, simple and stress-free.</p>
             <div className="actions">
@@ -117,7 +120,7 @@ export default function Home() {
         <div className="wrap">
           <SectionHead title="Meet the Best Dentist in Chennai – Dr Sakthivel" />
           <div className="split split-top">
-            <Reveal className="frame frame-sticky"><img src="/img/director.png" alt="Dr Sakthivel, Clinical Director and family dentist in Perumbakkam, Chennai" loading="lazy" /></Reveal>
+            <Reveal className="frame frame-sticky"><img src={withBase('/img/director.png')} alt="Dr Sakthivel, Clinical Director and family dentist in Perumbakkam, Chennai" loading="lazy" /></Reveal>
             <Reveal delay={100}>
               <h3 className="sub-title">Dr Sakthivel – From The Desk Of The Clinical Director</h3>
               <ul className="bullets">{DIRECTOR.map((d) => <li key={d}>{d}</li>)}</ul>
@@ -129,7 +132,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap narrow center">
           <SectionHead title="Our Specialist Team" />
-          <Reveal className="frame frame-team"><img src="/img/team.jpg" alt="Specialist dental team at Dr Vel's Dentistry, Perumbakkam" loading="lazy" /></Reveal>
+          <Reveal className="frame frame-team"><img src={withBase('/img/team.jpg')} alt="Specialist dental team at Dr Vel's Dentistry, Perumbakkam" loading="lazy" /></Reveal>
           <div className="actions actions-center"><Link className="btn btn-gold" to="/our-team/">View Full Team<ArrowRight size={18} /></Link></div>
         </div>
       </section>
@@ -151,7 +154,6 @@ export default function Home() {
       <section className="section section-cream" id="reviews">
         <div className="wrap">
           <SectionHead title="What Our Patients Say" />
-          <Videos />
           <GoogleReviews />
         </div>
       </section>
@@ -179,7 +181,7 @@ export default function Home() {
 
       <section className="section section-gold">
         <div className="wrap split">
-          <Reveal className="van" aria-hidden="true"><Truck size={150} strokeWidth={1.1} /><span><House /><Building2 /><School /></span></Reveal>
+          <Reveal className="van"><img src={withBase(VAN_IMAGE)} alt="Mobile dental van for doorstep dental care across OMR, Chennai" width="800" height="560" loading="lazy" /></Reveal>
           <Reveal delay={100}>
             <h2>Doorstep Dentistry with Our Mobile Dental Van</h2>
             <p>Can't come to the clinic? We'll come to you. Ours is the first clinic in OMR with a fully equipped <strong>mobile dental van</strong>, which brings check-ups and selected treatments to:</p>
@@ -224,7 +226,7 @@ export default function Home() {
           </div>
           <div className="split split-stretch">
             <Reveal><AppointmentForm /></Reveal>
-            <Reveal delay={120} className="map"><iframe title="Map to Dr Vel's Dentistry" src={MAP_EMBED} loading="lazy" /></Reveal>
+            <Reveal delay={120} className="map"><iframe title="Map to Dr Vel's Dentistry" src={MAP_EMBED} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></Reveal>
           </div>
           <div className="reach">
             <p><MapPin size={20} /><span>{ADDRESS}</span></p>

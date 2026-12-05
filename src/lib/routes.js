@@ -8,6 +8,9 @@ export const ALIASES = {
   '/treatments/wisdom-tooth-removal-perumbakkam/': '/wisdom-tooth-removal/',
 }
 
+export const SITE = 'https://drvelsdentistry.com'
+const SHARE_IMAGE = '/img/leaflet.jpg'
+
 const faqSchema = (items) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -31,7 +34,22 @@ export function buildRoutes(c) {
   }
   for (const t of c.treatments) {
     const faqs = t.sections.flatMap((s) => s.blocks).filter((b) => b.type === 'faq').flatMap((b) => b.items)
-    routes[`/${t.slug}/`] = { page: 'treatment', slug: t.slug, meta: t.meta, schema: [faqSchema(faqs)] }
+    routes[`/${t.slug}/`] = { page: 'treatment', slug: t.slug, meta: t.meta, image: t.image, schema: [faqSchema(faqs)] }
+  }
+  // Every page gets its own canonical address; pages without social copy reuse their title
+  for (const [path, route] of Object.entries(routes)) {
+    const m = route.meta
+    const ogTitle = m.ogTitle || m.title
+    const ogDescription = m.ogDescription || m.description
+    route.meta = {
+      ...m,
+      url: SITE + path,
+      image: SITE + (route.image ?? SHARE_IMAGE),
+      ogTitle,
+      ogDescription,
+      twitterTitle: m.twitterTitle || ogTitle,
+      twitterDescription: m.twitterDescription || ogDescription,
+    }
   }
   return routes
 }
@@ -42,9 +60,14 @@ export function metaTags(m) {
     ['name', 'keywords', m.keywords],
     ['property', 'og:title', m.ogTitle],
     ['property', 'og:description', m.ogDescription],
-    ['property', 'og:type', m.ogTitle && 'website'],
-    ['name', 'twitter:card', m.twitterTitle && 'summary_large_image'],
+    ['property', 'og:type', 'website'],
+    ['property', 'og:url', m.url],
+    ['property', 'og:site_name', "Dr Vel's Dentistry"],
+    ['property', 'og:locale', 'en_IN'],
+    ['property', 'og:image', m.image],
+    ['name', 'twitter:card', 'summary_large_image'],
     ['name', 'twitter:title', m.twitterTitle],
     ['name', 'twitter:description', m.twitterDescription],
+    ['name', 'twitter:image', m.image],
   ]
 }

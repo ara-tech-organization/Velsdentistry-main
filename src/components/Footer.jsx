@@ -2,6 +2,7 @@ import { AtSign, ChevronRight, Mail, MapPin, Phone, ThumbsUp } from 'lucide-reac
 import { Link } from '../router.jsx'
 import { ADDRESS, content, EMAIL, FACEBOOK, INSTAGRAM, MAPS, PHONE, TAGLINE, TEL } from '../lib/site.js'
 import './Footer.css'
+import { withBase } from '../lib/base.js'
 
 const PAGES = [['/', 'Home'], ['/about/', 'About'], ['/our-team/', 'Our Team'], ['/treatments/', 'Treatments'], ['/gallery/', 'Gallery'], ['/contact/', 'Contact']]
 
@@ -25,7 +26,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="f-brand">
-          <Link to="/"><img src="/img/logo.png" alt="Dr Vel's Dentistry logo" loading="lazy" /></Link>
+          <Link to="/"><img src={withBase('/img/logo.png')} alt="Dr Vel's Dentistry logo" loading="lazy" /></Link>
           <p>{TAGLINE}</p>
           <div className="f-social">
             <a href={FACEBOOK} target="_blank" rel="noreferrer"><ThumbsUp size={17} />Facebook</a>

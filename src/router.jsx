@@ -1,4 +1,5 @@
 import { navigate } from './lib/nav.js'
+import { withBase } from './lib/base.js'
 
 export function Link({ to, children, onClick, ...rest }) {
   const handle = (e) => {
@@ -7,5 +8,5 @@ export function Link({ to, children, onClick, ...rest }) {
     e.preventDefault()
     navigate(to)
   }
-  return <a href={to} onClick={handle} {...rest}>{children}</a>
+  return <a href={withBase(to)} onClick={handle} {...rest}>{children}</a>
 }

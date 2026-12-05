@@ -51,7 +51,7 @@ export default function Contact() {
                 <table><thead><tr><th>Day</th><th>Hours</th></tr></thead><tbody><tr><td>Monday – Saturday</td><td>11:00 AM – 8:30 PM</td></tr></tbody></table>
               </div>
             </Reveal>
-            <Reveal delay={120} className="map"><iframe title="Map to Dr Vel's Dentistry" src={MAP_EMBED} loading="lazy" /></Reveal>
+            <Reveal delay={120} className="map"><iframe title="Map to Dr Vel's Dentistry" src={MAP_EMBED} loading="lazy" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" /></Reveal>
           </div>
         </div>
       </section>

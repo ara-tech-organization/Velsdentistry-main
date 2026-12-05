@@ -2,6 +2,7 @@ import { content } from '../lib/site.js'
 import PageHero from '../components/PageHero.jsx'
 import { CallBook, Reveal, SectionHead } from '../components/ui.jsx'
 import { AwardStrip, Showcase, TreatmentGrid } from '../components/shared.jsx'
+import { withBase } from '../lib/base.js'
 
 export function Treatments() {
   return (
@@ -19,7 +20,7 @@ export function Team() {
       <section className="section">
         <div className="wrap narrow">
           <SectionHead title="Team Dr Vel's Dentistry" />
-          <Reveal className="frame frame-team"><img src="/img/team.jpg" alt="Specialist dental team at Dr Vel's Dentistry, Perumbakkam" /></Reveal>
+          <Reveal className="frame frame-team"><img src={withBase('/img/team.jpg')} alt="Specialist dental team at Dr Vel's Dentistry, Perumbakkam" /></Reveal>
           <CallBook className="actions-center" />
         </div>
       </section>
@@ -42,7 +43,7 @@ export function Gallery() {
       <PageHero title="Gallery" />
       <section className="section">
         <div className="wrap masonry">
-          {PHOTOS.map(([src, alt], i) => <Reveal key={src} delay={(i % 3) * 80} className="shot"><img src={src} alt={alt} loading="lazy" /></Reveal>)}
+          {PHOTOS.map(([src, alt], i) => <Reveal key={src} delay={(i % 3) * 80} className="shot"><img src={withBase(src)} alt={alt} loading="lazy" /></Reveal>)}
         </div>
       </section>
       <section className="section section-dark"><div className="wrap"><Showcase /></div></section>

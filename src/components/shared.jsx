@@ -4,6 +4,13 @@ import { Link } from '../router.jsx'
 import { content, MAPS, VIDEOS } from '../lib/site.js'
 import reviews from '../data/reviews.json'
 import { Reveal, SectionHead } from './ui.jsx'
+import { withBase } from '../lib/base.js'
+
+// Wording from the document's image alt text table
+const CARD_ALT = {
+  'pediatric-dentistry': "Pediatric dentist treating a child at Dr Vel's Dentistry Perumbakkam",
+  'implant-dentistry': 'Dental implant treatment in Perumbakkam, Chennai',
+}
 
 export function TreatmentGrid({ field = 'home' }) {
   return (
@@ -11,7 +18,7 @@ export function TreatmentGrid({ field = 'home' }) {
       {content.treatments.map((t, i) => (
         <Reveal key={t.slug} delay={(i % 4) * 80}>
           <Link className="card t-card" to={`/${t.slug}/`}>
-            <span className="t-img"><img src={t.image} alt={`${t.name} treatment at Dr Vel's Dentistry Perumbakkam`} loading="lazy" /></span>
+            <span className="t-img"><img src={withBase(t.image)} alt={CARD_ALT[t.slug] ?? `${t.name} treatment at Dr Vel's Dentistry Perumbakkam`} loading="lazy" /></span>
             <h3>{t.name}</h3>
             <p>{t[field]}</p>
             <span className="more">Know More<ArrowRight size={17} /></span>
@@ -97,7 +104,7 @@ export function GoogleReviews() {
       <Reveal className="rating">
         <strong>EXCELLENT</strong>
         <Stars n={5} />
-        <span>Based on 121 reviews on Google</span>
+        <span>Based on 150+ reviews on Google</span>
       </Reveal>
       <Reveal className="carousel" {...hold}>
         <button type="button" className="round" onClick={() => move(-1)} aria-label="Previous reviews"><ChevronLeft /></button>
@@ -138,7 +145,7 @@ export function WhoWeAre() {
   return (
     <section className="section section-dark">
       <div className="wrap split split-even">
-        <Reveal className="frame frame-leaflet"><img src="/img/leaflet.jpg" alt="Dr Vel's Dentistry receiving Times Health Service Excellence Award for Kids and Family Dentistry 2024" loading="lazy" /></Reveal>
+        <Reveal className="frame frame-leaflet"><img src={withBase('/img/leaflet.jpg')} alt="Dr Vel's Dentistry receiving Times Health Service Excellence Award for Kids and Family Dentistry 2024" loading="lazy" /></Reveal>
         <div className="who-text">
           <SectionHead title="Who We Are" center={false} />
           <ul className="ticks">

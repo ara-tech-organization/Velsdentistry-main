@@ -4,6 +4,7 @@ import { content, TEL } from '../lib/site.js'
 import { Faq, Reveal, SectionHead } from '../components/ui.jsx'
 import { AwardStrip } from '../components/shared.jsx'
 import AwardsShowcase from '../components/AwardsShowcase.jsx'
+import { withBase } from '../lib/base.js'
 
 const NUMBERS = [
   [CalendarCheck, '100,000+', 'Appointments completed'],
@@ -50,8 +51,8 @@ export default function About() {
             </div>
           </div>
           <div className="collage rise rise-late">
-            <img className="collage-main" src="/img/hero-4.webp" alt="Dr Vel's Dentistry clinic entrance on Perumbakkam Main Road, Nookampalayam" />
-            <img className="collage-small" src="/img/hero-3.webp" alt="Child-friendly dental treatment area for kids in Perumbakkam" />
+            <img className="collage-main" src={withBase('/img/hero-4.webp')} alt="Dr Vel's Dentistry clinic entrance on Perumbakkam Main Road, Nookampalayam" />
+            <img className="collage-small" src={withBase('/img/hero-3.webp')} alt="Child-friendly dental treatment area for kids in Perumbakkam" />
             <p className="collage-badge"><Trophy size={26} /><span><strong>2 National Awards</strong>Times Health 2024 · Famdent 2025</span></p>
           </div>
         </div>
@@ -68,7 +69,7 @@ export default function About() {
         <div className="wrap">
           <SectionHead title="From the Desk of Our Clinical Director" />
           <div className="split split-even director">
-            <Reveal className="frame"><img src="/img/director.png" alt="Dr Sakthivel, Clinical Director and family dentist in Perumbakkam, Chennai" loading="lazy" /></Reveal>
+            <Reveal className="frame"><img src={withBase('/img/director.png')} alt="Dr Sakthivel, Clinical Director and family dentist in Perumbakkam, Chennai" loading="lazy" /></Reveal>
             <Reveal delay={100} className="director-text">
               <h3 className="sub-title">Dr Sakthivel — Clinical Director &amp; Founder</h3>
               <p>I started my career as a duty doctor in a family-owned clinic. Over 20 years I rose to Clinical Director and Chief at one of India's leading corporate dental chains.</p>

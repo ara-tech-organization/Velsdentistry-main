@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Play } from 'lucide-react'
 import { VIDEOS } from '../lib/site.js'
 import { Reveal } from './ui.jsx'
+import { withBase } from '../lib/base.js'
 
 // About page layout: the award poster beside one large video player with thumbnails
 export default function AwardsShowcase() {
@@ -11,7 +12,7 @@ export default function AwardsShowcase() {
   return (
     <div className="awards-stage">
       <Reveal className="frame awards-poster">
-        <img src="/img/leaflet.jpg" alt="Famdent Best Clinic of the Year Special Jury Award 2025 – Dr Vel's Dentistry" loading="lazy" />
+        <img src={withBase('/img/leaflet.jpg')} alt="Famdent Best Clinic of the Year Special Jury Award 2025 – Dr Vel's Dentistry" loading="lazy" />
       </Reveal>
       <Reveal delay={120} className="showcase-col">
         <h3 className="sub-title awards-title">Excellence Showcase</h3>
