@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Illustration of the Dr Vel's Dentistry mobile dental van">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d1b16"/>
+      <stop offset="1" stop-color="#0b0b0c"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e5da"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8c547"/>
+      <stop offset="1" stop-color="#c9a000"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#sky)"/>
+  <circle cx="640" cy="120" r="170" fill="#d4ac0d" opacity=".09"/>
+
+  <!-- skyline -->
+  <g fill="#ffffff" opacity=".05">
+    <rect x="40" y="220" width="90" height="220"/>
+    <rect x="140" y="270" width="70" height="170"/>
+    <rect x="590" y="240" width="80" height="200"/>
+    <rect x="680" y="290" width="90" height="150"/>
+  </g>
+
+  <!-- road -->
+  <rect y="438" width="800" height="122" fill="#17171a"/>
+  <g stroke="#d4ac0d" stroke-width="6" stroke-dasharray="46 34" opacity=".55">
+    <path d="M0 500H800"/>
+  </g>
+  <ellipse cx="400" cy="438" rx="320" ry="12" fill="#000" opacity=".5"/>
+
+  <!-- van body -->
+  <path d="M92 166q0-26 26-26h408q22 0 36 16l78 94 54 22q20 9 20 30v82q0 18-18 18H110q-18 0-18-18z" fill="url(#body)"/>
+  <rect x="92" y="326" width="622" height="42" fill="url(#gold)"/>
+  <rect x="92" y="372" width="622" height="8" fill="#0b0b0c"/>
+  <rect x="150" y="122" width="150" height="18" rx="8" fill="#c9a000"/>
+
+  <!-- cab window and door -->
+  <path d="M510 170h22q12 0 20 9l66 79q7 10-6 10H510q-10 0-10-10v-78q0-10 10-10z" fill="#25303a"/>
+  <path d="M524 180l60 76h-24l-42-76z" fill="#fff" opacity=".14"/>
+  <path d="M482 160v226" stroke="#c9c4b6" stroke-width="3"/>
+  <rect x="502" y="288" width="34" height="8" rx="4" fill="#8d887a"/>
+  <rect x="690" y="292" width="22" height="22" rx="6" fill="#ffd76a"/>
+
+  <!-- tooth badge -->
+  <circle cx="162" cy="232" r="46" fill="#0b0b0c"/>
+  <path d="M142 213c8-8 14-2 20-2s12-6 20 2c10 10 4 23 0 31-3 7-3 22-10 22-6 0-4-17-10-17s-4 17-10 17c-7 0-7-15-10-22-4-8-10-21 0-31z" fill="#e8c547"/>
+
+  <!-- lettering -->
+  <g font-family="Poppins, 'Segoe UI', Arial, sans-serif" fill="#0b0b0c">
+    <text x="224" y="224" font-size="30" font-weight="700" textLength="240" lengthAdjust="spacingAndGlyphs">Dr Vel's Dentistry</text>
+    <text x="224" y="257" font-size="19" font-weight="600" fill="#8a6d00" textLength="240" lengthAdjust="spacingAndGlyphs">MOBILE DENTAL VAN</text>
+    <text x="282" y="353" font-size="16" font-weight="600" textLength="188" lengthAdjust="spacingAndGlyphs">Doorstep Dentistry</text>
+  </g>
+
+  <!-- wheels -->
+  <g>
+    <circle cx="212" cy="390" r="56" fill="#0b0b0c"/>
+    <circle cx="590" cy="390" r="56" fill="#0b0b0c"/>
+    <circle cx="212" cy="390" r="44" fill="#242428"/>
+    <circle cx="590" cy="390" r="44" fill="#242428"/>
+    <circle cx="212" cy="390" r="19" fill="#d9d5c9"/>
+    <circle cx="590" cy="390" r="19" fill="#d9d5c9"/>
+    <circle cx="212" cy="390" r="6" fill="#0b0b0c"/>
+    <circle cx="590" cy="390" r="6" fill="#0b0b0c"/>
+  </g>
+</svg>
